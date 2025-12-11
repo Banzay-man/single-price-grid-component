@@ -1,0 +1,110 @@
+/* ცვლადების შემოტანა და ფერების მინიჭება პროექტის style-guide.md ფაილიდან */
+:root {
+    --teal: hsl(179, 62%, 43%);
+    --green: hsl(71, 73%, 54%);
+    --light-gray: hsl(204, 43%, 93%);
+    --gray: hsl(218, 22%, 67%);
+}
+
+/* საბაზისო რესეტი რომ ყველა ელემენტს განულებული ჰქონდეს პარამეტრები */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* მივანიჭოთ ყველა ელემენტს ფონტი,მისი ფერი და ზომა */
+body {
+    font-family: 'Karla', sans-serif;
+    background-color: var(--gray);
+    font-size: 16px;
+
+    /* კონტენტის ცენტრირება */
+    display: flex;
+    justify-content: center; /* ცენტრირება ჰორიზონტალურად */
+    align-items: center; /* ცენტრირება ვერტიკალურად */
+    min-height: 100vh; /* მთელ ეკრანზე რომ იყოს გაშლილი */
+    padding: 1.2rem;
+}
+
+.container {
+    max-width: 635px; /* ბარათის მაქსიმალური სიგანე */
+    background-color: var(--light-gray);
+    border-radius: 8px; /* მომრგვალებული კუთხეები */
+    overflow: hidden; /* რომ შიდა ფერები კუთხეებს არ გასცდეს */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* ჩრდილი სილამაზისთვის */
+
+    display: grid; /* გრიდის ჩართვა */
+    grid-template-columns: 1fr; /* მობილურზე: 1 სვეტი */
+}
+
+/* სექციების სტილები (მობილურზე სექციებს შორის შიდა დაშორებები) */
+.top-card, .bottom-left-card, .bottom-right-card {
+    padding: 40px; /* შიდა სივრცე */
+}
+
+/*გავაფერადოთ სექციები დიზაინის მიხედვით*/
+.top-card {
+    background-color: var(--light-gray);
+}
+
+.top-card h1 {
+    color: var(--teal);
+    margin-bottom: 24px;
+}
+
+.top-card .subtitle {
+    color: var(--green);
+    margin-bottom: 16px;
+}
+
+.top-card .description {
+    color: var(--gray);
+    line-height: 1.6rem; /* სტრიქონებს შორის დაშორება */
+}
+
+.bottom-left-card {
+    background-color: var(--teal);
+    color: var(--light-gray)
+}
+
+.bottom-left-card button {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--green);
+    border: none;
+    border-radius: 5px;
+    color: var(--light-gray);
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+}
+
+.bottom-right-card {
+    background-color: hsl(179, 62%, 48%); /* ოდნავ ღია ცისფერი */
+    color: var(--light-gray);
+}
+
+.bottom-right-card ul {
+    list-style: none; /* წერტილების მოშორება */
+}
+
+.bottom-right-card li {
+    margin-bottom: 5px;
+    font-size: 14px;
+    opacity: 0.75; /* ტექსტის ოდნავ გაფერმკრთალება */
+}
+
+@media (min-width: 1440px) {
+    .container {
+        grid-template-columns: 1fr 1fr; /* ორი სვეტი */
+    }
+
+    .top-card {
+        grid-column: span 2; /* ზედა სექცია იკავებს მთლიან სიგანეს (2 სვეტს) */
+    }
+
+    /* ქვედა სექციები ავტომატურად ჩადგებიან თითო-თითო სვეტში */
+}
